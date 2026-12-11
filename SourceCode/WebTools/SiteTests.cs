@@ -141,7 +141,13 @@ public static class SiteTests
 			if (!host.Equals(
 				originalHost, StringComparison.OrdinalIgnoreCase))
 			{
-				string parentUrl = parentUri.AbsoluteUri;
+				string parentUrl = "Unavailable";
+
+				if (parentUri != null)
+				{
+					parentUrl = parentUri.AbsoluteUri;
+				}
+
 				string message = string.Format(
 					CultureInfo.InvariantCulture,
 					"Warning: Switching hosts from {0}",
