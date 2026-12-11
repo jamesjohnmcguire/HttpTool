@@ -97,10 +97,14 @@ public class PageRequester : Abot2.Core.PageRequester
 		Uri uri,
 		Func<CrawledPage, CrawlDecision> shouldDownloadContent)
 	{
+#if NET6_0_OR_GREATER
+		ArgumentNullException.ThrowIfNull(uri);
+#else
 		if (uri == null)
 		{
 			throw new ArgumentNullException(nameof(uri));
 		}
+#endif
 
 		if (httpClient == null)
 		{
@@ -200,10 +204,14 @@ public class PageRequester : Abot2.Core.PageRequester
 	/// argument.</exception>
 	protected override HttpClientHandler BuildHttpClientHandler(Uri rootUri)
 	{
+#if NET6_0_OR_GREATER
+		ArgumentNullException.ThrowIfNull(rootUri);
+#else
 		if (rootUri == null)
 		{
 			throw new ArgumentNullException(nameof(rootUri));
 		}
+#endif
 
 		HttpClientHandler httpClientHandler = new HttpClientHandler
 		{
