@@ -218,7 +218,7 @@ internal sealed class Program
 
 			IList<Command> commands = GetCommands();
 
-			CommandLineArguments commandLine = new(commands, arguments);
+			CommandLineInstance commandLine = new(commands, arguments);
 
 			arguments = UpdateArguments(arguments);
 
