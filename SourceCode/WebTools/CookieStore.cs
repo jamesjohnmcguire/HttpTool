@@ -115,7 +115,13 @@ public static class CookieStore
 					strCNameAndCValue = cookieParts[subIndex];
 					if (!string.IsNullOrWhiteSpace(strCNameAndCValue))
 					{
+#if NET5_0_OR_GREATER
+						int firstEqual = strCNameAndCValue.IndexOf(
+							'=', StringComparison.Ordinal);
+#else
 						int firstEqual = strCNameAndCValue.IndexOf('=');
+#endif
+
 						int firstEqualPlusOne = firstEqual + 1;
 #if NETSTANDARD2_0
 						string firstName =
