@@ -128,7 +128,7 @@ public static class CookieStore
 							strCNameAndCValue.Substring(0, firstEqual);
 						string allValue = strCNameAndCValue.Substring(
 							firstEqualPlusOne,
-							strCNameAndCValue.Length - (firstEqualPlusOne));
+							strCNameAndCValue.Length - firstEqualPlusOne);
 #else
 						string firstName = strCNameAndCValue[..firstEqual];
 						string allValue =
